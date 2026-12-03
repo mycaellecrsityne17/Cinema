@@ -18,4 +18,4 @@ Organizar informações sobre filmes, sessões e ingressos.
 - CSS
 
 ## Organização
-O projeto será desenvolvido em equipe utilizando o GitHub.
+O projeto será desenvolvido em equipe utilizando o VSCode.
