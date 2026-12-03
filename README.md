@@ -7,9 +7,11 @@ Este projeto tem como objetivo desenvolver um sistema de cinema.
 Organizar informações sobre filmes, sessões e ingressos.
 
 ## Equipe
-- Integrante 1
-- Integrante 2
-- Integrante 3
+- Mycaelle França.
+- Ketellyn Rhaiany.
+- Hany kelly.
+- Grazielle de Jesus.
+- Vitória Florencia.
 
 ## Tecnologias utilizadas
 - HTML
