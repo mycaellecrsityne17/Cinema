@@ -16,8 +16,6 @@ Organizar informações sobre filmes, sessões e ingressos.
 ## Tecnologias utilizadas
 - HTML
 - CSS
-- JavaScript
-- Java (se utilizado)
 
 ## Organização
 O projeto será desenvolvido em equipe utilizando o GitHub.
