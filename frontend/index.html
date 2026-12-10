@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePipoca</title>
+    <link rel="stylesheet" href="./src/styles/style.css">
+</head>
+
+<body>
+
+    <header id="inicio">
+        <div class="logo">
+            <img src="./img/logo.png" alt="Logo CinePipoca">
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#destaques">Destaque</a></li>
+                <li><a href="#em-cartaz">Cartaz</a></li>
+                <li><a href="#bomboniere">Bomboniere</a></li>
+                <li><a href="#sobre-nos">Sobre nós</a></li>
+            </ul>
+        </nav>
+
+        <div class="botoes">
+            <a href="login.html" class="btn-entrar">Entrar</a>
+            <a href="cadastrar.html" class="btn-cadastrar">Cadastrar</a>
+        </div>
+    </header>
+
+    <!-- CARROSSEL -->
+    <section class="carrossel">
+        <div class="carrossel-slides" id="slides">
+
+            <div class="slide">
+                <img src="./img/banner1.png" alt="Filme em Destaque 1">
+                <div class="slide-info">
+                    <h2>Málevola</h2>
+                    <p>Fantasia • Aventura • 1h 37min</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="./img/banner2.jpg" alt="Filme em Destaque 2">
+                <div class="slide-info">
+                    <h2>Harry Potter e a Pedra Filosofal</h2>
+                    <p>Infantil • Fantasia • 2h 32min</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="./img/banner3.jpg" alt="Filme em Destaque 3">
+                <div class="slide-info">
+                    <h2>Sintonia</h2>
+                    <p>Drama policial • Ação • 1h49min</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="button" class="seta seta-esquerda" onclick="mudarSlide(-1)">&#10094;</button>
+        <button type="button" class="seta seta-direita" onclick="mudarSlide(1)">&#10095;</button>
+        <div class="indicadores" id="indicadores"></div>
+    </section>
+
+    <!-- FILMES EM DESTAQUE -->
+    <section class="destaque" id="destaques">
+        <h2 class="titulo-secao">Filmes Em Destaque</h2>
+
+        <div class="cards-container">
+
+            <a href="assentos.html?titulo=O%20Diabo%20Veste%20Prada%202&img=./img/diabovesteprada.jpg&genero=Com%C3%A9dia%20dram%C3%A1tica&classificacao=A12" class="card-filme">
+                <div class="card-imagem">
+                    <img src="./img/diabovesteprada.jpg" alt="O Diabo Veste Prada 2">
+                </div>
+                <div class="card-conteudo">
+                    <h3>O Diabo Veste Prada 2</h3>
+                    <p class="genero">comédia dramática • 1h e 59min</p>
+                </div>
+            </a>
+
+            <a href="assentos.html?titulo=Mortal%20Kombat%20II&img=./img/Mortal.png&genero=A%C3%A7%C3%A3o%20%2F%20Fantasia%20sombria&classificacao=A16" class="card-filme">
+                <div class="card-imagem">
+                    <img src="./img/Mortal.png" alt="Mortal Kombat II">
+                </div>
+                <div class="card-conteudo">
+                    <h3>Mortal Kombat II</h3>
+                    <p class="genero">Ação • fantasia sombria • 1h e 56min</p>
+                </div>
+            </a>
+
+            <a href="assentos.html?titulo=Como%20Eu%20Era%20Antes%20de%20Voc%C3%AA&img=./img/antesdevc.jpg&genero=Romance%2FDrama&classificacao=A12" class="card-filme">
+                <div class="card-imagem">
+                    <img src="./img/antesdevc.jpg" alt="Como Eu Era Antes de Você">
+                </div>
+                <div class="card-conteudo">
+                    <h3>Como Eu Era Antes de Você</h3>
+                    <p class="genero">Romance • Drama • 1h 50min</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- EM CARTAZ -->
+    <section class="em-cartaz" id="em-cartaz">
+        <div class="titulo-destaque">
+            <h2>Em Cartaz</h2>
+        </div>
+
+        <div class="cartaz-lista">
+
+            <a href="assentos.html?titulo=Homem-Aranha%3A%20Um%20Novo%20Dia&img=./img/homemaranha.png&genero=A%C3%A7%C3%A3o%20%2F%20Aventura&classificacao=A12" class="item-cartaz">
+                <img src="./img/homemaranha.png" alt="Homem-Aranha: Um Novo Dia">
+                <h3>Homem-Aranha:<br>Um Novo Dia</h3>
+            </a>
+
+            <a href="assentos.html?titulo=Sobrenatural%3A%20Agora%20Entre%20N%C3%B3s&img=./img/sobrenatural.png&genero=Terror%20%2F%20Suspense&classificacao=A14" class="item-cartaz">
+                <img src="./img/sobrenatural.png" alt="Sobrenatural: Agora Entre Nós">
+                <h3>Sobrenatural:<br>Agora Entre Nós</h3>
+            </a>
+
+            <a href="assentos.html?titulo=A%20Odisseia&img=./img/odisseia.png&genero=Aventura%20%2F%20%C3%89pico&classificacao=A14" class="item-cartaz">
+                <img src="./img/odisseia.png" alt="A Odisseia">
+                <h3>A Odisseia</h3>
+            </a>
+
+            <a href="assentos.html?titulo=O%20Sorveteiro&img=./img/sorveteiro.png&genero=Terror&classificacao=A16" class="item-cartaz">
+                <img src="./img/sorveteiro.png" alt="O Sorveteiro">
+                <h3>O Sorveteiro</h3>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- BOMBONIERE -->
+    <section class="bomboniere" id="bomboniere">
+
+        <h2 class="titulo-bomboniere">Bomboniere</h2>
+
+        <div class="bomboniere-container">
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo1.png" alt="Combo Especial">
+                <button type="button">Combo Especial</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo2.png" alt="Combo Individual">
+                <button type="button">Combo Individual</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo3.png" alt="Combo Fini">
+                <button type="button">Combo Fini</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo4.png" alt="Combo Barbie">
+                <button type="button">Combo Barbie</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo 5.png" alt="Combo Superman">
+                <button type="button">Combo Superman</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo 6.png" alt="Combo Wicked">
+                <button type="button">Combo Wicked</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo 7.png" alt="Combo Especial">
+                <button type="button">Combo Especial</button>
+            </div>
+
+            <div class="produto-bomboniere">
+                <img src="./img/combo 8.png" alt="Combo Zootopia">
+                <button type="button">Combo Zootopia</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="sobre-nos">
+        <div class="copyright">
+            <img src="img/logo.png" alt="Logo CinePipoca" loading="lazy">
+            <p>Nascido da paixão pela sétima arte, o CinePipoca foi criado para transformar uma simples ida ao cinema em uma experiência memorável. Acreditamos que o cinema vai muito além da tela</p>
+        </div>
+
+        <div class="footer-navigation">
+            <div class="footer-navigation-content">
+                <h2>Menu Alternativo</h2>
+                <nav>
+                    <ul class="footer-navigation-itens">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#destaques">Destaque</a></li>
+                        <li><a href="#em-cartaz">Cartaz</a></li>
+                        <li><a href="#bomboniere">Bomboniere</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-navigation-content">
+                <h2>Sobre Nós</h2>
+                <nav>
+                    <ul class="footer-navigation-itens">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Notícias</a></li>
+                        <li><a href="#">PodCasts</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-navigation-content">
+                <h2>Redes Sociais</h2>
+                <p>Conecte-se com a gente para não perder nenhum trailer, cupom exclusivo ou spoiler da semana!</p>
+                <div class="social-content">
+                    <img src="img/iconFacebook.png" alt="Logo Facebook" loading="lazy">
+                    <img src="img/iconTiktok.png" alt="Logo Tiktok" loading="lazy">
+                    <img src="img/iconInstagram.png" alt="Logo Instagram" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let slideAtual = 0;
+        const slidesContainer = document.getElementById('slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        const indicadoresContainer = document.getElementById('indicadores');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const bolinha = document.createElement('span');
+            bolinha.classList.add('bolinha');
+            if (i === 0) bolinha.classList.add('ativa');
+            bolinha.onclick = () => irParaSlide(i);
+            indicadoresContainer.appendChild(bolinha);
+        }
+
+        const bolinhas = document.querySelectorAll('.bolinha');
+
+        function atualizarCarrossel() {
+            slidesContainer.style.transform = `translateX(-${slideAtual * 100}%)`;
+            bolinhas.forEach((b, index) => {
+                b.classList.toggle('ativa', index === slideAtual);
+            });
+        }
+
+        function mudarSlide(direcao) {
+            slideAtual = (slideAtual + direcao + totalSlides) % totalSlides;
+            atualizarCarrossel();
+        }
+
+        function irParaSlide(index) {
+            slideAtual = index;
+            atualizarCarrossel();
+        }
+
+        setInterval(() => {
+            mudarSlide(1);
+        }, 5000);
+    </script>
+
+</body>
+</html>

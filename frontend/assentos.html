@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleção de Assentos - CinePipoca</title>
+    <link rel="stylesheet" href="./src/styles/assentos.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR CINZA -->
+    <header class="topo-sessao">
+        <div class="topo-esquerda">
+            <a href="index.html">
+                <img src="./img/logo.png" alt="CinePipoca" class="logo-topo">
+            </a>
+            <span>Cine Pipoca Praça das Galaxias - sala 5</span>
+        </div>
+
+        <div class="topo-centro">
+            <span>📅 QUI - 26/10/26</span>
+            <span>⏰ 16:30</span>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+
+        <!-- COLUNA ESQUERDA: RESUMO DO PEDIDO -->
+        <aside class="resumo-pedido">
+            <div class="resumo-topo">
+                <span>Resumo do pedido:</span>
+                <span class="btn-limpar" id="btn-limpar" title="Limpar seleção">🗑️</span>
+            </div>
+
+            <div class="filme-info-box">
+                <img id="resumo-img" src="./img/antesdevc.jpg" alt="Capa do Filme" class="poster-resumo">
+
+                <div class="filme-dados">
+                    <h2 id="resumo-titulo">como eu era antes de você</h2>
+                    <span id="resumo-classificacao" class="classificacao-a12">A12</span>
+                    <p class="local-sala">Cine Pipoca Praça das Galaxias - sala 5</p>
+                    <hr class="linha-curta">
+                    <p id="resumo-genero" class="genero-filme">Romance/Drama</p>
+                </div>
+            </div>
+
+            <div class="sessao-detalhes">
+                <span>SALA 5</span>
+                <span>QUI 26/10</span>
+                <span>16:30</span>
+            </div>
+
+            <hr class="linha-divisoria">
+
+            <div class="totais">
+                <div class="linha-total">
+                    <strong>Itens</strong>
+                    <strong id="qtd-itens">0</strong>
+                </div>
+                <div class="linha-total">
+                    <strong>Total Taxa</strong>
+                    <strong id="total-taxa">R$ 0,00</strong>
+                </div>
+                <div class="linha-total total-final">
+                    <strong>Total</strong>
+                    <strong id="total-geral" class="valor-vermelho">R$ 0,00</strong>
+                </div>
+            </div>
+
+            <button type="button" class="btn-prosseguir" id="btn-prosseguir">Prosseguir</button>
+        </aside>
+
+        <!-- COLUNA DIREITA: MAPA DE CADEIRAS -->
+        <section class="mapa-sala">
+
+            <!-- As fileiras K até A com numeração única (1 a 151) são geradas aqui -->
+            <div class="grade-assentos" id="grade-assentos"></div>
+
+            <!-- BARRA TELA -->
+            <div class="tela-cinema">TELA</div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // =====================================================================
+        // PARTE 1: GERAR O MAPA DE ASSENTOS NUMERADOS SEM REPETIÇÃO (1 a 151)
+        // [AVISO: TROCAR POR JAVA NO FUTURO] -> No Java (JSP/Thymeleaf), esse
+        // mapa virá de uma lista de objetos Assento do banco de dados, já
+        // bloqueando (disabled) as cadeiras que estiverem ocupadas na sessão.
+        // =====================================================================
+        const mapaConfig = [
+            { letra: "K", qtd: 16 },
+            { letra: "J", qtd: 14 },
+            { letra: "I", qtd: 14 },
+            { letra: "H", qtd: 14 },
+            { letra: "G", qtd: 14, vazios: [2, 3, 13, 14], corredor: true },
+            { letra: "F", qtd: 13 },
+            { letra: "E", qtd: 14 },
+            { letra: "D", qtd: 14 },
+            { letra: "C", qtd: 14 },
+            { letra: "B", qtd: 14 },
+            { letra: "A", qtd: 14 }
+        ];
+
+        const gradeEl = document.getElementById("grade-assentos");
+        let numeroGlobal = 1;
+
+        mapaConfig.forEach(fileira => {
+            const divFileira = document.createElement("div");
+            divFileira.className = "fileira" + (fileira.corredor ? " espaco-corredor" : "");
+
+            let cadeirasHTML = "";
+
+            for (let i = 1; i <= fileira.qtd; i++) {
+                if (fileira.vazios && fileira.vazios.includes(i)) {
+                    cadeirasHTML += `<span class="vazio"></span>`;
+                } else {
+                    const codigoAssento = `${fileira.letra}${numeroGlobal}`;
+                    cadeirasHTML += `
+                        <label class="cadeira" title="Assento ${codigoAssento}">
+                            <input type="checkbox" name="assento" value="${codigoAssento}">
+                            <span>${numeroGlobal}</span>
+                        </label>
+                    `;
+                    numeroGlobal++;
+                }
+            }
+
+            divFileira.innerHTML = `
+                <span class="letra">${fileira.letra}</span>
+                <div class="cadeiras">${cadeirasHTML}</div>
+                <span class="letra">${fileira.letra}</span>
+            `;
+
+            gradeEl.appendChild(divFileira);
+        });
+
+        // =====================================================================
+        // PARTE 2: CARREGAR DADOS DO FILME CLICADO NA HOME
+        // [AVISO: TROCAR POR JAVA NO FUTURO] -> No Java, os dados virão do
+        // back-end via JSP/Thymeleaf (${filme.titulo}, ${filme.imagem}, etc.).
+        // =====================================================================
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has("titulo")) {
+            document.getElementById("resumo-titulo").textContent = params.get("titulo");
+        }
+        if (params.has("img")) {
+            document.getElementById("resumo-img").src = params.get("img");
+        }
+        if (params.has("genero")) {
+            document.getElementById("resumo-genero").textContent = params.get("genero");
+        }
+        if (params.has("classificacao")) {
+            document.getElementById("resumo-classificacao").textContent = params.get("classificacao");
+        }
+
+        // =====================================================================
+        // PARTE 3: CALCULAR CADEIRAS E VALORES EM TEMPO REAL
+        // [AVISO: VALIDAR NO JAVA NO FUTURO] -> O Java deve recalcular o valor
+        // e confirmar no banco de dados se os assentos continuam livres.
+        // =====================================================================
+        const PRECO_INGRESSO = 24.00;
+        const TAXA_POR_INGRESSO = 3.50;
+
+        const qtdItensEl = document.getElementById("qtd-itens");
+        const totalTaxaEl = document.getElementById("total-taxa");
+        const totalGeralEl = document.getElementById("total-geral");
+
+        function formatarReal(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function atualizarResumo() {
+            const selecionados = document.querySelectorAll('.cadeira input[type="checkbox"]:checked').length;
+            const taxaTotal = selecionados * TAXA_POR_INGRESSO;
+            const valorFinal = (selecionados * PRECO_INGRESSO) + taxaTotal;
+
+            qtdItensEl.textContent = selecionados;
+            totalTaxaEl.textContent = formatarReal(taxaTotal);
+            totalGeralEl.textContent = formatarReal(valorFinal);
+        }
+
+        // Escuta qualquer clique nas cadeiras geradas
+        gradeEl.addEventListener("change", atualizarResumo);
+
+        // Botão da lixeira limpa todas as cadeiras selecionadas
+        document.getElementById("btn-limpar").addEventListener("click", () => {
+            document.querySelectorAll('.cadeira input[type="checkbox"]').forEach(cb => cb.checked = false);
+            atualizarResumo();
+        });
+
+        // =====================================================================
+        // PARTE 4: IR PARA PAGAMENTO ENVIANDO FILME, ASSENTOS E VALORES
+        // [AVISO: TROCAR POR JAVA NO FUTURO] -> No Java, esse botão fará um
+        // POST para um Servlet/Controller (/selecionar-assentos).
+        // =====================================================================
+        document.getElementById("btn-prosseguir").addEventListener("click", () => {
+            const assentosMarcados = Array.from(document.querySelectorAll('.cadeira input[type="checkbox"]:checked'))
+                .map(cb => cb.value);
+
+            if (assentosMarcados.length === 0) {
+                alert("Selecione pelo menos 1 assento antes de prosseguir.");
+                return;
+            }
+
+            atualizarResumo();
+
+            const dadosPagamento = new URLSearchParams({
+                titulo: document.getElementById("resumo-titulo").textContent.trim(),
+                img: document.getElementById("resumo-img").getAttribute("src"),
+                classificacao: document.getElementById("resumo-classificacao").textContent.trim(),
+                itens: qtdItensEl.textContent.trim(),
+                taxa: totalTaxaEl.textContent.trim(),
+                total: totalGeralEl.textContent.trim(),
+                assentos: assentosMarcados.join(", ")
+            });
+
+            window.location.href = `pagamento.html?${dadosPagamento.toString()}`;
+        });
+    </script>
+
+</body>
+</html>

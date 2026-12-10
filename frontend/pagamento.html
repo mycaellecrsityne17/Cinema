@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - CinePipoca</title>
+    <link rel="stylesheet" href="./src/styles/pagamento.css">
+</head>
+<body>
+
+    <!-- TOPO COM LOGO -->
+    <header class="topo-pagamento">
+        <a href="index.html" class="logo-link">
+            <img src="./img/logo.png" alt="CinePipoca" class="logo-img">
+            <span class="logo-texto">Cine<span>Pipoca</span></span>
+        </a>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container-pagamento">
+
+        <!-- COLUNA ESQUERDA: CARD CINZA DO RESUMO -->
+        <aside class="card-resumo">
+            <p class="resumo-cabecalho">Resumo do pedido:</p>
+
+            <div class="filme-box">
+                <img id="pag-img" src="./img/antesdevc.jpg" alt="Poster do filme" class="poster-filme">
+
+                <div class="filme-detalhes">
+                    <h2 id="pag-titulo">como eu era antes de você</h2>
+                    <span id="pag-classificacao" class="selo-classificacao">A12</span>
+                    <hr class="linha-filme">
+                </div>
+            </div>
+
+            <div class="info-sessao">
+                <span>SALA 5</span>
+                <span>QUI 26/10</span>
+                <span>16:30</span>
+            </div>
+
+            <hr class="linha-divisoria">
+
+            <div class="valores-box">
+                <div class="linha-valor">
+                    <strong>Assentos</strong>
+                    <strong id="pag-assentos">-</strong>
+                </div>
+                <div class="linha-valor">
+                    <strong>Itens</strong>
+                    <strong id="pag-itens">0</strong>
+                </div>
+                <div class="linha-valor">
+                    <strong>Total Taxa</strong>
+                    <strong id="pag-taxa">R$ 0,00</strong>
+                </div>
+                <div class="linha-valor">
+                    <strong>Total</strong>
+                    <strong id="pag-total" class="texto-vermelho">R$ 0,00</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- COLUNA DIREITA: FORMAS DE PAGAMENTO -->
+        <section class="area-pagamento">
+            <h1 class="titulo-pagamento">FORMAS DE PAGAMENTO</h1>
+
+            <!-- BOTÕES DE MÉTODO DE PAGAMENTO -->
+            <div class="metodos-grid">
+                <button type="button" class="metodo-card ativo" data-metodo="credito">
+                    <span class="metodo-nome">Cartão de crédito</span>
+                    <div class="bandeiras-mini">
+                        <span class="badge-visa">VISA</span>
+                        <span class="badge-master"></span>
+                        <span class="badge-elo">elo</span>
+                    </div>
+                </button>
+
+                <button type="button" class="metodo-card" data-metodo="pix">
+                    <div class="pix-topo">
+                        <span class="pix-losango">❖</span>
+                        <span class="metodo-nome">PIX</span>
+                    </div>
+                    <div class="qr-mini" aria-hidden="true"></div>
+                </button>
+
+                <button type="button" class="metodo-card metodo-debito" data-metodo="debito">
+                    <span class="metodo-nome">Cartão de Débito</span>
+                </button>
+            </div>
+
+            <!-- FORMULÁRIO DE CARTÃO (Crédito / Débito) -->
+            <form id="form-pagamento" class="form-cartao">
+
+                <div id="campos-cartao">
+                    <div class="campo-grupo">
+                        <label for="nome-cartao">Nome no Cartão:</label>
+                        <input type="text" id="nome-cartao" placeholder="______________" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="numero-cartao">Numero do Cartão:</label>
+                        <div class="linha-numero-cartao">
+                            <input type="text" id="numero-cartao" maxlength="19" placeholder="---- ---- ---- ----" required>
+                            <div class="bandeiras-lado">
+                                <span class="badge-visa grande">VISA</span>
+                                <span class="badge-master grande"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="campo-grupo">
+                            <label for="validade">Validade (MM/AA)</label>
+                            <input type="text" id="validade" maxlength="5" placeholder="-- / --" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" maxlength="4" placeholder="---" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAINEL ALTERNATIVO QUANDO CLICA EM PIX -->
+                <div id="painel-pix" class="painel-pix oculto">
+                    <p>Escaneie o QR Code abaixo ou clique em confirmar para gerar o código Copia e Cola:</p>
+                    <div class="qr-grande"></div>
+                </div>
+
+                <!-- BOTÃO VERMELHO FINAL -->
+                <button type="submit" class="btn-confirmar">
+                    <span class="seta-longa">——— &gt;</span>
+                    <span id="texto-btn-pagar">Confirmar e Pagar R$ 0,00</span>
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <script>
+        // =====================================================================
+        // PARTE 1: PREENCHER RESUMO COM OS DADOS VINDOS DA TELA DE ASSENTOS
+        // [AVISO: TROCAR POR JAVA NO FUTURO] -> No Java, esses dados virão da
+        // sessão ou do banco via JSP/Thymeleaf (${pedido.filme.titulo}, etc.).
+        // =====================================================================
+        const params = new URLSearchParams(window.location.search);
+
+        function formatarReal(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        if (params.has("titulo")) {
+            document.getElementById("pag-titulo").textContent = params.get("titulo");
+        }
+        if (params.has("img")) {
+            document.getElementById("pag-img").src = params.get("img");
+        }
+        if (params.has("classificacao")) {
+            document.getElementById("pag-classificacao").textContent = params.get("classificacao");
+        }
+
+        const assentosParam = params.get("assentos") || "";
+        const listaAssentos = assentosParam
+            ? assentosParam.split(",").map(s => s.trim()).filter(Boolean)
+            : [];
+
+        document.getElementById("pag-assentos").textContent =
+            listaAssentos.length > 0 ? listaAssentos.join(", ") : "-";
+
+        // Usa os valores da URL ou recalcula automaticamente pelos assentos
+        const qtd = Number(params.get("itens")) || listaAssentos.length;
+        const taxaCalculada = qtd * 3.50;
+        const totalCalculado = (qtd * 24.00) + taxaCalculada;
+
+        const taxaTexto = (params.get("taxa") && params.get("taxa") !== "R$ 0,00")
+            ? params.get("taxa")
+            : formatarReal(taxaCalculada);
+
+        const totalTexto = (params.get("total") && params.get("total") !== "R$ 0,00")
+            ? params.get("total")
+            : formatarReal(totalCalculado);
+
+        document.getElementById("pag-itens").textContent = qtd;
+        document.getElementById("pag-taxa").textContent = taxaTexto;
+        document.getElementById("pag-total").textContent = totalTexto;
+        document.getElementById("texto-btn-pagar").textContent = `Confirmar e Pagar ${totalTexto}`;
+
+        // =====================================================================
+        // PARTE 2: ALTERNAR BORDA VERDE ENTRE CRÉDITO, PIX E DÉBITO
+        // (Interação visual pura - permanece no JavaScript)
+        // =====================================================================
+        const botoesMetodo = document.querySelectorAll(".metodo-card");
+        const camposCartao = document.getElementById("campos-cartao");
+        const painelPix = document.getElementById("painel-pix");
+        const inputsCartao = camposCartao.querySelectorAll("input");
+
+        botoesMetodo.forEach(btn => {
+            btn.addEventListener("click", () => {
+                botoesMetodo.forEach(b => b.classList.remove("ativo"));
+                btn.classList.add("ativo");
+
+                if (btn.dataset.metodo === "pix") {
+                    camposCartao.classList.add("oculto");
+                    painelPix.classList.remove("oculto");
+                    inputsCartao.forEach(inp => inp.required = false);
+                } else {
+                    camposCartao.classList.remove("oculto");
+                    painelPix.classList.add("oculto");
+                    inputsCartao.forEach(inp => inp.required = true);
+                }
+            });
+        });
+
+        // =====================================================================
+        // PARTE 3: MÁSCARAS DE DIGITAÇÃO E ENVIO DO PAGAMENTO
+        // [AVISO: TROCAR O SUBMIT POR JAVA NO FUTURO] -> O form terá
+        // action="/finalizar-pagamento" method="POST" para o Java gravar o
+        // ingresso no banco de dados e marcar os assentos como ocupados.
+        // =====================================================================
+        document.getElementById("numero-cartao").addEventListener("input", (e) => {
+            let v = e.target.value.replace(/\D/g, "").slice(0, 16);
+            e.target.value = v.replace(/(\d{4})(?=\d)/g, "$1 ");
+        });
+
+        document.getElementById("validade").addEventListener("input", (e) => {
+            let v = e.target.value.replace(/\D/g, "").slice(0, 4);
+            if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+            e.target.value = v;
+        });
+
+        document.getElementById("form-pagamento").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const assentos = listaAssentos.length > 0 ? listaAssentos.join(", ") : "selecionados";
+            alert(`Pagamento confirmado com sucesso!\nAssentos: ${assentos}\nTotal pago: ${totalTexto}\nBom filme no CinePipoca!`);
+            window.location.href = "index.html";
+        });
+    </script>
+
+</body>
+</html>
